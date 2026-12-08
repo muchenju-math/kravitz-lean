@@ -1,8 +1,9 @@
 # The maximum density of Kravitz sets tends to 1/4
 
-A Lean 4 formalization of Muchen Ju’s manuscript. The main theorem,
-`Kravitz.density_limit`, proves that the maximum of `|A| / p` over sets
-`A ⊆ ZMod p` with `A + A − 2 · A ≠ ZMod p` tends to `1/4` along the primes.
+A Lean 4 formalization of *The maximum density of Kravitz sets tends to 1/4*.
+The main theorem, `Kravitz.density_limit`, proves that the maximum of
+`|A| / p` over sets `A ⊆ ZMod p` with `A + A − 2 · A ≠ ZMod p` tends to `1/4`
+along the primes.
 The `manuscript/` directory contains the Overleaf source as checked on
 December 8, 2026.
 
