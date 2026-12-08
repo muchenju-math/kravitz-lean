@@ -1,0 +1,294 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdfauthor={Muchen Ju},
+  pdftitle={The maximum density of Kravitz sets tends to 1/4}
+}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\T}{\mathbb{T}}
+
+\title[The maximum density of Kravitz sets]%
+  {The maximum density of Kravitz sets tends to \(1/4\)}
+\author{Muchen Ju}
+\thanks{Department of Mathematics, University of Pennsylvania.
+  \href{mailto:muchenju@sas.upenn.edu}{\texttt{muchenju@sas.upenn.edu}}.}
+\date{\today}
+\subjclass[2020]{Primary 11B13; Secondary 11B75}
+\keywords{Additive combinatorics, sumsets, Fourier analysis, arithmetic removal lemma}
+
+\begin{document}
+
+\begin{abstract}
+A set \(A\subseteq\Fp\) is a Kravitz set if \(A+A-2\cdot A\ne\Fp\).
+We prove that every Kravitz set has size at most \((1/4+o(1))p\) as
+\(p\to\infty\) through the primes. The set
+\(A=\{0,\ldots,\lfloor(p+1)/4\rfloor-1\}\) gives the matching
+asymptotic lower bound. The upper bound proof combines a covering
+lemma on the circle with Fourier analysis and the arithmetic removal
+lemma.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For an odd prime \(p\) and \(A\subseteq\Fp\), write
+\[
+  S(A)=A+A-2\cdot A=\{a+b-2c:a,b,c\in A\},
+  \qquad
+  M(p)=\max\{|A|:A\subseteq\Fp,\ S(A)\ne\Fp\}.
+\]
+An $A\subseteq\Fp$ with $S(A)\ne\Fp$ is often called a Kravitz set in the literature, named after Noah Kravitz who came up with this question.
+Take \(A=\{0,\ldots,\lfloor(p+1)/4\rfloor-1\}\).
+For \(a,b,c \in A\) , we have
+\(-2(|A|-1)\le a+b-2c\le 2(|A|-1)\).
+The range contains \(4|A|-3<p\) integers, so \(S(A)\neq\Fp\) and
+\(M(p)\ge\lfloor(p+1)/4\rfloor\).
+
+The conjecture is that this particular $A$ is asymptotically
+optimal, that is,  \(M(p)\le (1/4+o(1))p\) as \(p\to\infty\).
+Lev, Matolcsi, Pach, and Varga~\cite{LMPV} proved  \(M(p)\le 2p/7\)
+for \(p>3\) via linear programming, and Talia's AI-generated preprint~\cite[Section~2]{Talia}
+improves the upper bound to \(5p/18\) for \(p>7\). This paper settles the original \((1/4+o(1))p\)
+conjecture for the first time.
+
+\begin{theorem}\label{thm:main}
+\[
+  \lim_{\substack{p\to\infty\\ p\ \mathrm{prime}}}\frac{M(p)}{p}
+  =\frac14.
+\]
+\end{theorem}
+
+The first step is to rule out a nonconstant three-term progression
+in the complement of \(S(A)\) when \(|A|>p/4\). Rescaling makes the
+three residues consecutive, so thickening \(A\) into arcs leaves the
+middle point missing on the circle. The covering lemma below rules
+this out by using both lifts from one summand at each doubling.
+
+\section{A covering lemma on the circle}
+
+Let \(\T=\mathbb{R}/\mathbb{Z}\), and let \(m\) be its Haar
+probability measure, i.e. the translation-invariant measure with
+\(m(\T)=1\). Write \(D(x)=2x\). All sums and translates in this
+section are taken in \(\T\).
+
+\begin{lemma}\label{lem:circle}
+If \(K\subseteq\T\) is a finite union of closed arcs and
+\(m(K)>1/4\), then \(K+K-DK=\T\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(t\notin K+K-DK\). We start with \(E=F=C=K\) and maintain
+\begin{equation}\label{eq:invariant}
+  E,F\subseteq C,\qquad
+  (E+F)\cap(t+DC)=\varnothing,\qquad
+  s:=m(E)+m(F)>\frac12,
+\end{equation}
+where \(E,F,C\) are finite unions of closed arcs and both \(E\) and
+\(F\) have positive measure. Kemperman's
+inequality~\cite[Theorem~1.1, p.~51]{Kemperman} gives
+\[
+  m(E+F)\ge \min\{s,1\}.
+\]
+The map \(D\) preserves \(m\) under inverse images, and
+\(C\subseteq D^{-1}(DC)\), so \(m(DC)\ge m(C)>0\). By disjointness in
+\eqref{eq:invariant} we therefore have \(s<1\) and
+\begin{equation}\label{eq:image-small}
+  m(DC)\le 1-s<\frac12.
+\end{equation}
+
+For \(X\subseteq C\) a finite union of closed arcs, define
+\[
+  X^+=DX,\qquad
+  X^-=D\bigl(X\cap(X+\tfrac12)\bigr).
+\]
+For \(x\in\T\), the two preimages of \(D(x)\) are \(x\) and
+\(x+\tfrac12\). Thus \(D(x)\) belongs to \(X^+\) exactly when at
+least one of these points lies in \(X\), and to \(X^-\) exactly when
+both do. In particular,
+\[
+  D^{-1}(X^+)=X\cup(X+\tfrac12),\qquad
+  D^{-1}(X^-)=X\cap(X+\tfrac12).
+\]
+Since \(D\) preserves \(m\) under inverse images, inclusion--exclusion
+gives
+\begin{equation}\label{eq:fibers}
+  \begin{aligned}
+  m(X^+)+m(X^-)
+    &=m\bigl(X\cup(X+\tfrac12)\bigr)+m\bigl(X\cap(X+\tfrac12)\bigr)\\
+    &=m(X)+m(X+\tfrac12)=2m(X),
+  \end{aligned}
+\end{equation}
+where the last equality uses translation invariance.
+
+Consider the pairs \((E^-,F^+)\) and \((E^+,F^-)\). By
+\eqref{eq:fibers}, the sum of their total measures is
+\[
+  \bigl(m(E^-)+m(F^+)\bigr)+\bigl(m(E^+)+m(F^-)\bigr)
+  =2m(E)+2m(F)=2s.
+\]
+Their average total is \(s\), so at least one pair has total measure
+at least \(s\). Choose such a pair \((E',F')\), and put \(C'=DC\) and
+\(t'=Dt\). The new sets are
+finite unions of closed arcs, allowing singleton arcs. Both \(E'\)
+and \(F'\) lie in \(C'\) and have positive measure, since their
+total measure exceeds \(1/2\) and \(m(C')<1/2\).
+
+We check disjointness for the new pair. If \(y\in E'+F'\), then
+\(y=e'+f'\) with one of \(e',f'\) having both preimages in its
+respective set \(E\) or \(F\), and the other having at least one.
+Fixing a preimage of the latter and taking the two preimages of
+the former shows that both preimages of \(y\) lie in \(E+F\).
+On the other hand, if \(y\in t'+DC'=D(t+DC)\), then some preimage of
+\(y\) lies in \(t+DC\). The disjointness in \eqref{eq:invariant}
+precludes both possibilities holding for the same \(y\).
+Thus \eqref{eq:invariant} holds with \(E',F',C',t'\).
+
+Iterating, \eqref{eq:image-small} yields \(m(D^jK)<1/2\) for every
+\(j\ge 1\). As \(K\) is a finite union of arcs of positive total
+length, it contains an arc of some length \(\ell>0\). Its image under
+\(D^j\) is the whole circle as soon as \(2^j\ell\ge 1\), which is a
+contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:progression}
+Let \(p\) be an odd prime. If \(A\subseteq\Fp\) and \(|A|>p/4\),
+then \(\Fp\setminus S(A)\) contains no nonconstant three-term
+arithmetic progression.
+\end{proposition}
+
+\begin{proof}
+Suppose \(u-d,u,u+d\notin S(A)\) with \(d\ne 0\). Set \(B=d^{-1}A\)
+and \(v=d^{-1}u\). The residues \(v-1,v,v+1\) are missing from \(S(B)\),
+since \(S(d^{-1}A)=d^{-1}S(A)\). Identify a residue \(b\) with the grid
+point \(b/p\) in \(\T\).
+Choose \(0<w<1\) such that \(w|B|/p>1/4\), and let \(K\) be the union
+of the closed arcs of length \(w/p\) centered at \(b/p\) for \(b\in B\).
+These arcs are pairwise disjoint, so \(m(K)=w|B|/p>1/4\).
+
+Every element of \(K+K-DK\) is at circular distance at most \(2w/p\)
+from some \(z/p\) with \(z\in S(B)\). Indeed, in a representation
+\(x_1+x_2-2x_3\) each \(x_i\) differs from a grid center by a real
+increment of absolute value at most \(w/(2p)\). The grid points at
+distance less than \(2/p\) from \(v/p\) are precisely
+\((v-1)/p,v/p,(v+1)/p\), including when \(p=3\). All three are
+missing from the grid image of \(S(B)\). Since \(2w/p<2/p\), it follows
+that \(v/p\notin K+K-DK\), contrary to Lemma~\ref{lem:circle}.
+\end{proof}
+
+\section{Almost-periods of representation counts}
+
+For \(A\subseteq\Fp\) define
+\[
+  R_A(u)=p^{-2}\bigl|\{(a,b,c)\in A^3:a+b-2c=u\}\bigr|.
+\]
+
+\begin{lemma}\label{lem:almost}
+For every \(\delta>0\) there is \(p_0(\delta)\) such that, for every
+prime \(p\ge p_0(\delta)\) and every \(A\subseteq\Fp\), some
+\(d\in\Fp\setminus\{0\}\) satisfies
+\[
+  \max_{u\in\Fp}|R_A(u+d)-R_A(u)|<\delta.
+\]
+\end{lemma}
+
+\begin{proof}
+For \(f=\mathbf{1}_A\) use the normalization
+\[
+  \widehat f(r)=p^{-1}\sum_{x\in\Fp} f(x)e_p(-rx),
+  \qquad e_p(x)=\exp(2\pi i x/p).
+\]
+Character orthogonality gives
+\[
+  R_A(u)=\sum_{r\in\Fp} c_r e_p(ru),
+  \qquad c_r=\widehat f(r)^2\widehat f(-2r).
+\]
+Choose \(\eta>0\) and an integer \(L\ge 2\) such that
+\(2\eta+2\pi/L<\delta\). For \(p\) odd, the map \(r\mapsto-2r\) is a
+bijection. Thus Parseval gives \(|\Gamma|\le\eta^{-2}\) for
+\(\Gamma=\{r:|\widehat f(-2r)|>\eta\}\). Moreover,
+\[
+  \sum_{r\notin\Gamma}|c_r|\le
+  \eta\sum_{r\in\Fp}|\widehat f(r)|^2\le\eta,
+  \qquad
+  \sum_{r\in\Fp}|c_r|\le
+  \sum_{r\in\Fp}|\widehat f(r)|^2\le 1.
+\]
+
+Partition each coordinate of \(\T^\Gamma\) into \(L\) half-open
+intervals of equal length. If \(p>L^{\lceil\eta^{-2}\rceil}\), two
+distinct residues \(x,y\) give points \((rx/p)_{r\in\Gamma}\) and
+\((ry/p)_{r\in\Gamma}\) in the same box. Their difference \(d=x-y\)
+satisfies \(|e_p(rd)-1|\le 2\pi/L\) for every \(r\in\Gamma\).
+The contribution from \(\Gamma\) to \(R_A(u+d)-R_A(u)\) has
+absolute value at most \(2\pi/L\), and that from its complement
+is at most \(2\eta\). These bounds hold for every \(u\).
+\end{proof}
+
+\section{Proof of the density limit}
+
+We use the arithmetic triangle removal lemma in its uniform
+form~\cite[Theorem 1.5]{Green}. For every \(\rho>0\), there is
+\(\delta>0\) such that if \(X,Y,Z\) are subsets of a finite abelian
+group \(G\) and there are fewer than \(\delta |G|^2\) triples
+\((x,y,z)\in X\times Y\times Z\) with \(x+y+z=0\), then one can
+eliminate all such triples by removing at most \(\rho |G|\) elements
+from each of \(X,Y,Z\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix \(\varepsilon>0\), and let \(\delta\) be the removal parameter
+for \(\rho=\varepsilon/12\). Take \(p\) odd and sufficiently large
+for Lemma~\ref{lem:almost}. Suppose
+\(|A|\ge (1/4+\varepsilon)p\) and \(t\notin S(A)\). Since \(R_A(t)=0\),
+the lemma gives a nonzero \(d\) for which
+\[
+  R_A(t-d)<\delta,\qquad R_A(t+d)<\delta.
+\]
+Here the almost-period estimate is used at \(t-d\) and at \(t\),
+respectively.
+
+For each of \(u=t-d,t+d\), apply arithmetic triangle removal to
+\[
+  X=A,\qquad Y=A,\qquad Z=\{-2c-u:c\in A\}.
+\]
+The map \(c\mapsto-2c-u\) is injective, and the number of zero-sum
+triples in \(X\times Y\times Z\) is \(p^2R_A(u)\). Remove from \(A\)
+the points deleted in \(X\) and \(Y\), as well as the preimages of
+the points deleted in \(Z\). Doing this for both \(u\), with the
+removal lemma applied to the original \(A\) each time, discards at
+most \(6\rho p=\varepsilon p/2\) points in all. The surviving set
+\(B\) satisfies \(|B|\ge(1/4+\varepsilon/2)p>p/4\), and neither
+\(t-d\) nor \(t+d\) lies in \(S(B)\). Also \(t\notin S(B)\) since
+\(B\subseteq A\). The three residues are distinct, contrary to
+Proposition~\ref{prop:progression}. This proves
+\(\limsup_{p\to\infty}M(p)/p\le 1/4\) along the primes.
+The interval construction in the introduction gives the matching lower bound.
+\end{proof}
+
+\subsection*{Acknowledgment}
+The author thanks Noah Kravitz for introducing the problem at the
+2025 PCMI research workshop.
+
+\subsection*{AI disclosure}
+GPT-6.2 Astra was used in developing the proof and preparing the
+manuscript. The author takes full responsibility for its contents.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}
